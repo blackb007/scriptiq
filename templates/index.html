@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptIQ Omniverse - Universal Multilingual Handwritten Character Recognition</title>
+    <meta name="description" content="Global Handwritten Character & Alphabet Recognition AI supporting all world languages, scripts, letters, numbers, and cursive words.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Fira+Code:wght@400;600&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dark-theme">
+
+    <div class="app-background-decor">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-earth-americas"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>ScriptIQ <span class="badge-neon">Omniverse AI</span></h1>
+                    <p class="subtitle">Universal Multilingual Handwriting Recognition & OCR</p>
+                </div>
+            </div>
+
+            <nav class="mode-tabs" id="modeTabs">
+                <button class="tab-btn active" data-tab="single-char">
+                    <i class="fa-solid fa-pen-nib"></i> Character Studio
+                </button>
+                <button class="tab-btn" data-tab="word-ocr">
+                    <i class="fa-solid fa-font"></i> Word & Text OCR
+                </button>
+                <button class="tab-btn" data-tab="practice-mode">
+                    <i class="fa-solid fa-graduation-cap"></i> Practice Trainer
+                </button>
+                <button class="tab-btn" data-tab="benchmark-gallery">
+                    <i class="fa-solid fa-images"></i> Global Samples
+                </button>
+            </nav>
+
+            <div class="header-status">
+                <span class="status-indicator online"></span>
+                <span class="status-text">100+ World Languages & Scripts Active</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Language Quick Selection Bar -->
+    <section class="language-bar">
+        <div class="language-bar-container">
+            <span class="lang-bar-label"><i class="fa-solid fa-language"></i> Quick Script:</span>
+            <div class="lang-quick-pills" id="langQuickPills">
+                <button class="lang-pill active" data-lang="en">🌐 English / Latin</button>
+                <button class="lang-pill" data-lang="hi">🇮🇳 Hindi (हिन्दी)</button>
+                <button class="lang-pill" data-lang="ar">🇸🇦 Arabic (العربية)</button>
+                <button class="lang-pill" data-lang="zh">🇨🇳 Chinese (中文)</button>
+                <button class="lang-pill" data-lang="ja">🇯🇵 Japanese (日本語)</button>
+                <button class="lang-pill" data-lang="ko">🇰🇷 Korean (한국어)</button>
+                <button class="lang-pill" data-lang="ru">🇷🇺 Russian (Русский)</button>
+                <button class="lang-pill" data-lang="ta">🇮🇳 Tamil (தமிழ்)</button>
+                <button class="lang-pill" data-lang="bn">🇮🇳 Bengali (বাংলা)</button>
+                <button class="lang-pill" data-lang="es">🇪🇸 Spanish (Español)</button>
+            </div>
+            <div class="lang-dropdown-wrapper">
+                <select id="mainLanguageSelect" class="lang-select-dropdown">
+                    <option value="en" selected>English / Latin & Digits</option>
+                    <option value="hi">Hindi / Devanagari (हिन्दी)</option>
+                    <option value="ar">Arabic (العربية)</option>
+                    <option value="zh">Chinese (中文 / 汉字)</option>
+                    <option value="ja">Japanese (日本語 / かな・漢字)</option>
+                    <option value="ko">Korean (한국어 / 한글)</option>
+                    <option value="ru">Russian / Cyrillic (Русский)</option>
+                    <option value="ta">Tamil (தமிழ்)</option>
+                    <option value="te">Telugu (తెలుగు)</option>
+                    <option value="bn">Bengali (বাংলা)</option>
+                    <option value="gu">Gujarati (ગુજરાતી)</option>
+                    <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                    <option value="ml">Malayalam (മലയാളം)</option>
+                    <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                    <option value="ur">Urdu (اردو)</option>
+                    <option value="es">Spanish (Español)</option>
+                    <option value="fr">French (Français)</option>
+                    <option value="de">German (Deutsch)</option>
+                    <option value="it">Italian (Italiano)</option>
+                    <option value="el">Greek (Ελληνικά)</option>
+                    <option value="iw">Hebrew (עברית)</option>
+                    <option value="th">Thai (ไทย)</option>
+                    <option value="vi">Vietnamese (Tiếng Việt)</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-layout">
+
+        <!-- ==================== TAB 1: CHARACTER RECOGNITION STUDIO ==================== -->
+        <section class="tab-content active" id="tab-single-char">
+            <div class="grid-two-column">
+
+                <!-- Left: Interactive Drawing Canvas -->
+                <div class="card glass-card canvas-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fa-solid fa-paintbrush icon-cyan"></i>
+                            <span>Multilingual Drawing Canvas</span>
+                        </div>
+                        <div class="card-actions">
+                            <div class="scope-group" id="englishScopeGroup" title="Target Filter Scope">
+                                <i class="fa-solid fa-filter scope-icon"></i>
+                                <select id="scopeSelect" class="scope-dropdown">
+                                    <option value="all" selected>All Classes (A-Z, a-z, 0-9)</option>
+                                    <option value="upper_digit">Uppercase & Digits</option>
+                                    <option value="upper">Uppercase Only (A-Z)</option>
+                                    <option value="digits">Digits Only (0-9)</option>
+                                    <option value="alpha">Alphabets (A-Z, a-z)</option>
+                                    <option value="lower">Lowercase (a-z)</option>
+                                </select>
+                            </div>
+                            <label class="toggle-switch" title="Toggle Grid Lines">
+                                <input type="checkbox" id="gridToggle" checked>
+                                <span class="slider"></span>
+                                <span class="toggle-label"><i class="fa-solid fa-border-all"></i> Grid</span>
+                            </label>
+                            <label class="toggle-switch" title="Auto-classify as you draw">
+                                <input type="checkbox" id="autoRecognizeToggle" checked>
+                                <span class="slider"></span>
+                                <span class="toggle-label"><i class="fa-solid fa-bolt"></i> Realtime</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="canvas-wrapper" id="canvasWrapper">
+                        <canvas id="drawingCanvas" width="450" height="450"></canvas>
+                        <div class="canvas-grid-overlay" id="gridOverlay"></div>
+                        <div class="canvas-hint" id="canvasHint">
+                            <i class="fa-solid fa-hand-pointer"></i> Draw any letter, number, or character in your chosen language
+                        </div>
+                    </div>
+
+                    <!-- Canvas Control Toolbar -->
+                    <div class="canvas-toolbar">
+                        <div class="tool-group">
+                            <button class="tool-btn active" id="btnPenTool" title="Pen Tool">
+                                <i class="fa-solid fa-pen"></i> Pen
+                            </button>
+                            <button class="tool-btn" id="btnEraserTool" title="Eraser Tool">
+                                <i class="fa-solid fa-eraser"></i> Eraser
+                            </button>
+                        </div>
+
+                        <div class="slider-group" title="Stroke Thickness">
+                            <i class="fa-solid fa-circle-dot slider-icon"></i>
+                            <input type="range" id="strokeWidthSlider" min="6" max="36" value="16">
+                            <span class="slider-val" id="strokeWidthVal">16px</span>
+                            <div class="brush-preview" id="brushPreview"></div>
+                        </div>
+
+                        <div class="tool-group">
+                            <button class="action-btn secondary" id="btnUndo" title="Undo stroke">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                            <button class="action-btn secondary" id="btnClear" title="Clear Canvas">
+                                <i class="fa-solid fa-trash-can"></i> Clear
+                            </button>
+                            <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                            <button class="action-btn secondary" id="btnUpload" title="Upload Image File">
+                                <i class="fa-solid fa-upload"></i> Upload
+                            </button>
+                        </div>
+
+                        <button class="action-btn primary-glow" id="btnRecognizeNow">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Recognize Character
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: AI Recognition Results Card -->
+                <div class="card glass-card results-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fa-solid fa-brain icon-purple"></i>
+                            <span>Multilingual Neural Recognition</span>
+                        </div>
+                        <div class="confidence-badge" id="confidenceBadge">
+                            <span class="badge-dot"></span> Ready
+                        </div>
+                    </div>
+
+                    <!-- Primary Top Match Banner -->
+                    <div class="primary-result-box" id="primaryResultBox">
+                        <div class="char-display-box" id="charDisplayBox">
+                            <span class="big-char" id="topCharDisplay">?</span>
+                            <button class="speak-btn" id="btnPronounce" title="Listen Native Pronunciation">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                            <button class="copy-btn" id="btnCopyChar" title="Copy to Clipboard">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+                        <div class="result-details">
+                            <h3 class="char-name" id="charNameDisplay">Awaiting Handwriting Input</h3>
+                            <p class="char-category" id="charCategoryDisplay">Draw any letter, digit, or script character on the canvas</p>
+                            <div class="meta-pills">
+                                <span class="pill" id="unicodePill"><i class="fa-solid fa-fingerprint"></i> Code: --</span>
+                                <span class="pill" id="scriptPill"><i class="fa-solid fa-pen-fancy"></i> Script: --</span>
+                                <span class="pill" id="langPill"><i class="fa-solid fa-globe"></i> Language: --</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alternative Candidates Pills -->
+                    <div class="candidates-section">
+                        <h4 class="section-subtitle"><i class="fa-solid fa-sparkles"></i> Top Candidates (Click to Select)</h4>
+                        <div class="candidates-row" id="candidatesRow">
+                            <span class="candidate-placeholder">Draw on canvas to generate predictions</span>
+                        </div>
+                    </div>
+
+                    <!-- Top Probability Bar Chart -->
+                    <div class="probability-section">
+                        <h4 class="section-subtitle"><i class="fa-solid fa-chart-simple"></i> Confidence Distribution</h4>
+                        <div class="bar-chart-container" id="probabilityChart">
+                            <div class="empty-state-msg">
+                                <i class="fa-solid fa-chart-column"></i> Probability distribution will appear here
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Vision Pipeline Step Visualizer Section -->
+            <div class="card glass-card pipeline-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-eye icon-emerald"></i>
+                        <span>Computer Vision Pre-Processing & Feature Pipeline Visualizer</span>
+                    </div>
+                    <span class="tag-info">5-Stage Real-Time Image Transformation</span>
+                </div>
+
+                <div class="pipeline-grid" id="pipelineGrid">
+                    <!-- Step 1: Raw Image -->
+                    <div class="pipeline-step">
+                        <div class="step-num">1</div>
+                        <div class="step-img-box">
+                            <img id="imgStepRaw" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><rect width='100%' height='100%' fill='%230f172a'/></svg>" alt="Raw Image">
+                        </div>
+                        <span class="step-title">Raw Canvas Stroke</span>
+                        <span class="step-desc">RGB Input Stream</span>
+                    </div>
+
+                    <!-- Step 2: Threshold Mask -->
+                    <div class="pipeline-step">
+                        <div class="step-num">2</div>
+                        <div class="step-img-box">
+                            <img id="imgStepThreshold" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><rect width='100%' height='100%' fill='%230f172a'/></svg>" alt="Threshold Mask">
+                        </div>
+                        <span class="step-title">Binary Thresholding</span>
+                        <span class="step-desc">Otsu Noise Inversion</span>
+                    </div>
+
+                    <!-- Step 3: Cropped & Padded -->
+                    <div class="pipeline-step">
+                        <div class="step-num">3</div>
+                        <div class="step-img-box">
+                            <img id="imgStepCropped" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><rect width='100%' height='100%' fill='%230f172a'/></svg>" alt="Cropped Box">
+                        </div>
+                        <span class="step-title">Bounding Box Crop</span>
+                        <span class="step-desc">Aspect Ratio Padding</span>
+                    </div>
+
+                    <!-- Step 4: 28x28 Rescaled -->
+                    <div class="pipeline-step">
+                        <div class="step-num">4</div>
+                        <div class="step-img-box">
+                            <img id="imgStepMatrix" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><rect width='100%' height='100%' fill='%230f172a'/></svg>" alt="28x28 Matrix">
+                        </div>
+                        <span class="step-title">28x28 CoM Alignment</span>
+                        <span class="step-desc">Normalized Matrix</span>
+                    </div>
+
+                    <!-- Step 5: Feature Heatmap -->
+                    <div class="pipeline-step">
+                        <div class="step-num">5</div>
+                        <div class="step-img-box">
+                            <img id="imgStepHeatmap" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><rect width='100%' height='100%' fill='%230f172a'/></svg>" alt="Feature Heatmap">
+                        </div>
+                        <span class="step-title">Feature Gradient Map</span>
+                        <span class="step-desc">Activation Density</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 2: MULTILINGUAL WORD OCR ==================== -->
+        <section class="tab-content" id="tab-word-ocr">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-font icon-cyan"></i>
+                        <span>Multilingual Word, Sequence & Cursive OCR</span>
+                    </div>
+                    <p class="section-desc">Write complete words, sentences, or cursive text in any world language (English, Hindi, Arabic, Chinese, Russian, etc.).</p>
+                </div>
+
+                <div class="word-ocr-layout">
+                    <div class="ocr-canvas-container">
+                        <div class="ocr-lang-bar">
+                            <label for="wordLangSelect"><i class="fa-solid fa-globe"></i> Word Language:</label>
+                            <select id="wordLangSelect" class="lang-select-dropdown small">
+                                <option value="en" selected>English (Latin & Numbers)</option>
+                                <option value="hi">Hindi (हिन्दी)</option>
+                                <option value="ar">Arabic (العربية)</option>
+                                <option value="zh">Chinese (中文)</option>
+                                <option value="ja">Japanese (日本語)</option>
+                                <option value="ko">Korean (한국어)</option>
+                                <option value="ru">Russian (Русский)</option>
+                                <option value="es">Spanish (Español)</option>
+                                <option value="fr">French (Français)</option>
+                                <option value="ta">Tamil (தமிழ்)</option>
+                                <option value="bn">Bengali (বাংলা)</option>
+                                <option value="ur">Urdu (اردو)</option>
+                            </select>
+                        </div>
+                        <canvas id="wordCanvas" width="800" height="260"></canvas>
+                        <div class="ocr-toolbar">
+                            <button class="action-btn secondary" id="btnWordClear"><i class="fa-solid fa-trash-can"></i> Clear Board</button>
+                            <button class="action-btn primary-glow" id="btnRecognizeWord"><i class="fa-solid fa-wand-magic-sparkles"></i> Recognize Full Word</button>
+                        </div>
+                    </div>
+
+                    <div class="ocr-output-box">
+                        <h4 class="section-subtitle"><i class="fa-solid fa-quote-left"></i> Predicted Word / Phrase</h4>
+                        <div class="word-result-card" id="wordResultCard">
+                            <div class="word-result-header">
+                                <span class="predicted-word-text" id="predictedWordText">---</span>
+                                <div class="word-action-btns">
+                                    <button class="speak-btn mini" id="btnPronounceWord" title="Listen Word Pronunciation">
+                                        <i class="fa-solid fa-volume-high"></i>
+                                    </button>
+                                    <button class="copy-btn mini" id="btnCopyWord" title="Copy Word">
+                                        <i class="fa-solid fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <span class="word-char-count" id="wordCharCount"><i class="fa-solid fa-cubes"></i> 0 characters</span>
+                        </div>
+
+                        <h4 class="section-subtitle mt-20"><i class="fa-solid fa-list-check"></i> Candidate Predictions</h4>
+                        <div class="word-candidates-container" id="wordCandidatesContainer">
+                            <div class="empty-state-msg">Write on the word canvas above and click "Recognize Full Word"</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 3: PRACTICE TRAINER ==================== -->
+        <section class="tab-content" id="tab-practice-mode">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-graduation-cap icon-purple"></i>
+                        <span>Multilingual Handwriting Accuracy & Legibility Practice Trainer</span>
+                    </div>
+                </div>
+
+                <div class="practice-grid">
+                    <div class="practice-prompt-card">
+                        <span class="prompt-subtitle">Target Character Prompt</span>
+                        <div class="target-char-display" id="targetCharDisplay">A</div>
+                        <div class="target-lang-tag" id="targetLangTag">English / Latin</div>
+                        <button class="action-btn secondary" id="btnNextPrompt">
+                            <i class="fa-solid fa-shuffle"></i> Next Random Target
+                        </button>
+                    </div>
+
+                    <div class="practice-canvas-container">
+                        <canvas id="practiceCanvas" width="380" height="380"></canvas>
+                        <div class="canvas-toolbar compact">
+                            <button class="action-btn secondary" id="btnPracticeClear"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                            <button class="action-btn primary-glow" id="btnEvaluatePractice"><i class="fa-solid fa-check-double"></i> Submit & Grade</button>
+                        </div>
+                    </div>
+
+                    <div class="practice-feedback-card">
+                        <h4 class="section-subtitle"><i class="fa-solid fa-trophy"></i> Assessment & Feedback</h4>
+                        <div class="score-display-ring" id="scoreRing">
+                            <span class="score-number" id="scoreNumber">--</span>
+                            <span class="score-label">Score / 100</span>
+                        </div>
+                        <div class="grade-badge" id="gradeBadge">Awaiting Submission</div>
+                        <p class="feedback-text" id="feedbackText">Draw the prompt character inside the canvas board and click Submit & Grade to evaluate your stroke accuracy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== TAB 4: BENCHMARK SAMPLE GALLERY ==================== -->
+        <section class="tab-content" id="tab-benchmark-gallery">
+            <div class="card glass-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fa-solid fa-images icon-emerald"></i>
+                        <span>Global Multilingual Benchmark Dataset Gallery</span>
+                    </div>
+                    <p class="section-desc">Click any handwritten benchmark sample below (English, Hindi, Chinese, Arabic, Japanese, Cyrillic, Numbers) to test the engine instantly.</p>
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid">
+                    <div class="empty-state-msg">Loading global handwritten samples...</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>ScriptIQ Omniverse &copy; 2026 - Universal Multilingual Handwritten Character Recognition Platform</p>
+            <p class="footer-sub">Powered by Universal Multilingual Neural HTR, Scikit-Learn MLP & HTML5 Vector Stroke Engine</p>
+        </div>
+    </footer>
+
+    <!-- App Scripts -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
